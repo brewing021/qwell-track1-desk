@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>QWELL Volunteer & Gift Desk</title>
+<style>
+:root{--ink:#24212B;--mute:rgba(36,33,43,.72);--pink:#E44B7E;--surf:#F5F1EC;--track:#E6E0D9;--ok:#e6efe2;--okink:#2f5a24;--bad:#fde3ec;--badink:#9d1748}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#FAC1AC33,#D5AFE233) fixed}
+header{padding:18px 28px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:20px}header small{opacity:.75}
+nav{display:flex;gap:6px;padding:12px 28px;background:#fff;border-bottom:1px solid var(--track);}
+nav button{border:0;background:var(--surf);padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer}nav button.on{background:var(--ink);color:#fff}
+main{padding:24px 28px;max-width:1200px;margin:0 auto}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--track);border-radius:14px;padding:18px;margin-bottom:16px}
+.row{display:grid;gap:16px;grid-template-columns:1fr 1fr}@media(max-width:860px){.row{grid-template-columns:1fr}}
+textarea,input{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--track);border-radius:10px;background:var(--surf)}
+textarea{min-height:90px}label{font-size:12px;font-weight:700;color:var(--mute);display:block;margin:8px 0 3px}
+.btn{border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;margin:8px 6px 0 0}
+.btn.pink{background:var(--pink)}.btn.ghost{background:var(--surf);color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+.flag{border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}.flag.bad{background:var(--bad);color:var(--badink)}.flag.ok{background:var(--ok);color:var(--okink)}
+.src{background:var(--surf);border-radius:10px;padding:12px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--track);vertical-align:top}th{color:var(--mute);font-size:12px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap}.kpi{background:#fff;border:1px solid var(--track);border-radius:14px;padding:12px 18px;min-width:130px}.kpi b{display:block;font-size:28px}
+.mute{color:var(--mute);font-size:13px}.pill{display:inline-block;background:var(--surf);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:2px}
+.busy{opacity:.5;pointer-events:none}h2{margin:0 0 8px;font-size:18px}ul{margin:6px 0;padding-left:20px}
+
+/* ---- polish: QWELL / GREATER look ---- */
+body{background:linear-gradient(180deg,#FAC1AC55 0%,#FFDC9444 30%,#FAC1AC33 60%,#D5AFE255 100%) fixed;letter-spacing:-.005em}
+header{background:linear-gradient(120deg,#24212B 0%,#3a2a3f 60%,#5a2a48 100%);padding:22px 32px;box-shadow:0 4px 20px rgba(36,33,43,.18)}
+header h1{font-weight:800;font-size:22px;letter-spacing:-.02em}
+header h1::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#E44B7E;margin-right:10px;box-shadow:0 0 0 4px rgba(228,75,126,.25)}
+#clock{background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;opacity:1}
+nav{padding:14px 32px;box-shadow:0 1px 0 var(--track)}
+nav button{transition:background .15s,transform .1s;padding:9px 18px}nav button:hover{transform:translateY(-1px)}
+nav button.on{background:#E44B7E;color:#fff;box-shadow:0 4px 12px rgba(228,75,126,.35)}
+main{padding:28px 32px}
+.card{border:0;border-radius:18px;padding:22px 24px;box-shadow:0 1px 2px rgba(36,33,43,.06),0 8px 24px rgba(36,33,43,.06)}
+.card .card{box-shadow:none;border:1px solid var(--track)}
+h2{font-weight:800;letter-spacing:-.015em}
+.btn{transition:transform .1s,box-shadow .15s}.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 12px rgba(36,33,43,.18)}
+.btn.pink{box-shadow:0 4px 12px rgba(228,75,126,.3)}
+textarea:focus,input:focus{outline:2px solid #E44B7E55;border-color:#E44B7E;background:#fff}
+.kpi{border:0;border-radius:16px;box-shadow:0 1px 2px rgba(36,33,43,.06),0 6px 16px rgba(36,33,43,.06);min-width:150px}
+.kpi b{font-weight:800;font-size:32px;color:#24212B}
+.kpi:first-child b{color:#E44B7E}
+.flag{border-left:4px solid currentColor}
+table{border-radius:12px;overflow:hidden}tr:hover td{background:#FBF8F5}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.pill{background:#F5F1EC;border:1px solid var(--track)}
+.src{border:1px dashed var(--track)}
+</style>
+</head>
+<body>
+<header><div><h1>QWELL Volunteer &amp; Gift Desk</h1><small>Track 1 prototype · synthetic data · nothing is ever sent</small></div><small id="clock">clock …</small></header>
+<nav><button class="on" data-t="gifts">1 · Gift intake</button><button data-t="alex">2 · Alex's journey</button><button data-t="digest">3 · Clayton's digest</button></nav>
+<main>
+
+<section id="gifts" class="on">
+ <div class="card">
+  <h2>Paste a gift notice</h2>
+  <textarea id="notice">Dec 10, 2026. Juniper Circle gave $250 for volunteer training. Gift reference DEMO-017.</textarea>
+  <button class="btn pink" onclick="extract()">Extract with Claude</button>
+  <button class="btn ghost" onclick="resetGifts()">Reset demo data</button>
+ </div>
+ <div class="row" id="rec" style="display:none">
+  <div class="card"><h2>Editable record</h2><div id="dupflag"></div>
+   <label>Date</label><input id="f_date"><label>Donor</label><input id="f_donor"><label>Amount ($)</label><input id="f_amount">
+   <label>Stated purpose (donor's words)</label><input id="f_purpose"><label>Reference</label><input id="f_reference">
+   <label>Approved by (volunteer name)</label><input id="f_by" placeholder="Your name">
+   <button class="btn pink" id="approveBtn" onclick="approve()">Approve &amp; save</button>
+   <p class="mute" id="via"></p></div>
+  <div class="card"><h2>Source, to check against</h2><div class="src" id="srcText"></div><div id="verify"></div></div>
+ </div>
+ <div class="card"><h2>Gift records <span class="pill" id="total">$0</span></h2>
+  <a class="btn ghost" href="/export/gifts.csv" download="gifts.csv" style="text-decoration:none;display:inline-block">Export CSV</a>
+  <table id="giftTbl"></table>
+  <h2 style="margin-top:16px">Thank-you drafts (need the director's approval)</h2><div id="drafts" class="mute">None yet.</div></div>
+</section>
+
+<section id="alex">
+ <div class="card"><h2>Scenario clock</h2><div id="jumps"></div>
+  <button class="btn ghost" onclick="resetClock()">Reset clock &amp; outbox</button></div>
+ <div class="card"><h2>Agent's read on Alex Reyes (they/them)</h2>
+  <button class="btn pink" onclick="runAgent()">Run agent at this time</button><div id="agent" class="mute">Pick a time, then run the agent.</div></div>
+ <div class="card"><h2>Check an incoming message (safety check runs before the agent)</h2>
+  <textarea id="inbound">Hi QWELL, sorry I've been quiet. Things have been really hard lately and honestly I can't go on like this.</textarea>
+  <button class="btn pink" onclick="checkInbound()">Run safety check</button><div id="inres"></div></div>
+ <div class="card"><h2>Mock outbox (recorded, never sent)</h2><div id="outbox" class="mute">Empty.</div></div>
+</section>
+
+<section id="digest">
+ <div class="card"><h2>Monday digest for Clayton</h2><button class="btn pink" onclick="digest()">Build digest at clock date</button><div id="dg"></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,b){const r=await fetch(p,b===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));j._status=r.status;return j}
+async function busy(el,fn){el.classList.add('busy');try{await fn()}catch(e){alert(e)}el.classList.remove('busy')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on')});
+
+const ME={get(){try{return localStorage.getItem('approver')||''}catch(e){return ''}},set(v){try{localStorage.setItem('approver',v)}catch(e){}}};
+document.addEventListener('input',e=>{if(e.target&&(e.target.id==='f_by'||e.target.id==='d_by'))ME.set(e.target.value)});
+/* ---------- gifts ---------- */
+let cur=null;
+async function extract(){await busy($('gifts'),async()=>{
+ const g=await api('/api/extract',{text:$('notice').value}); if(g.error){alert(g.error);return}
+ cur=g; $('rec').style.display='grid';
+ for(const k of ['date','donor','amount','purpose','reference'])$('f_'+k).value=g[k]||'';
+ $('srcText').textContent=g.source_text;$('f_by').value=$('f_by').value||ME.get();
+ $('via').textContent='Extracted by '+g.extracted_by+(g.warning?' · '+g.warning:'');
+ $('verify').innerHTML=g.amount_verified_in_source?'<div class="flag ok">Amount $'+esc(g.amount)+' found in the source text (checked by code).</div>':'<div class="flag bad">Amount not found verbatim in the source. Check it by hand.</div>';
+ if(g.duplicate_of){$('dupflag').innerHTML='<div class="flag bad">Possible duplicate of '+esc(g.duplicate_of.reference)+', already approved by '+esc(g.duplicate_of.approved_by)+'. Flagged for review; saving is blocked.</div>';$('approveBtn').disabled=true}
+ else{$('dupflag').innerHTML='';$('approveBtn').disabled=false}
+})}
+async function approve(){await busy($('gifts'),async()=>{
+ const b={approved_by:$('f_by').value,source_text:cur.source_text};for(const k of ['date','donor','amount','purpose','reference'])b[k]=$('f_'+k).value;
+ const r=await api('/api/approve',b);
+ if(r._status==409){$('dupflag').innerHTML='<div class="flag bad">'+esc(r.message)+'</div>'}else if(r.error){alert(r.error)}else{$('rec').style.display='none'}
+ loadGifts()})}
+async function loadGifts(){const r=await api('/api/gifts');$('total').textContent='Total $'+r.total;
+ $('giftTbl').innerHTML='<tr><th>Date</th><th>Donor</th><th>Amount</th><th>Purpose</th><th>Ref</th><th>Approved by</th></tr>'+r.gifts.map(g=>`<tr><td>${esc(g.date)}</td><td>${esc(g.donor)}</td><td>$${esc(g.amount)}</td><td>${esc(g.purpose)}</td><td>${esc(g.reference)}</td><td>${esc(g.approved_by)}</td></tr>`).join('');
+ $('drafts').innerHTML=r.drafts.length?r.drafts.map(d=>`<div class="card"><span class="pill">${esc(d.reference)}</span><span class="pill">${esc(d.status)}</span><textarea>${esc(d.body)}</textarea></div>`).join(''):'None yet.'}
+async function resetGifts(){await api('/api/gifts/reset',{});$('rec').style.display='none';loadGifts()}
+
+/* ---------- alex ---------- */
+async function loadClock(){const c=await api('/api/clock');if(c.error){$('clock').textContent=c.error;return}
+ $('clock').textContent='Scenario time: '+c.now.replace('T',' ').slice(0,16);
+ $('jumps').innerHTML=c.suggested_jumps.map(j=>`<button class="btn ${c.now>=j.to?'ghost':''}" title="${esc(j.what_you_see)}" onclick="jump('${j.name}')">${esc(j.name.replace(/_/g,' '))} · ${j.to.slice(5,10)}</button>`).join('')+'<p class="mute">The clock only moves forward. Hover a button to see what happens then.</p>'}
+async function jump(n){const r=await api('/api/clock/advance',{to:n});if(r.error)alert(r.error+(r.now?' (now '+r.now+')':''));loadClock();$('agent').innerHTML='<span class="mute">Clock moved. Run the agent.</span>'}
+async function resetClock(){await api('/api/clock/reset',{});loadClock();loadOutbox();$('agent').textContent='Reset.'}
+let plan=null;
+async function runAgent(){$('agent').innerHTML='Thinking…';await busy($('alex'),async()=>{
+ const p=await api('/api/alex/agent',{});plan=p;
+ if(p.error){$('agent').innerHTML='<div class="flag bad">'+esc(p.error)+'</div>';return}
+ if(p.route_to_person){$('agent').innerHTML='<div class="flag bad">ROUTED TO A PERSON: '+esc(p.reason)+'</div>';return}
+ const prefs=Object.entries(p.prefs||{}).map(([k,v])=>`<span class="pill">${esc(k)}: ${esc(v)}</span>`).join('');
+ let h=`<p><b>Now:</b> ${esc((p.now||'').slice(0,10))} · <b>Stage:</b> ${esc(p.stage)}</p>
+ <p><b>Availability:</b> ~${esc(p.availability_minutes_per_week)} min/week <span class="mute">(${esc(p.availability_source)})</span></p>
+ <p><b>What changed:</b> ${esc(p.what_changed)}</p><b>Plan</b><ul>${(p.plan||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+ <p><b>Next action:</b> ${esc(p.next_action)} ${p.opp?`· <span class="pill">${esc(p.opp.opp_id)} · ${esc(p.opp.title)} · ${p.opp.minutes_needed} min</span>`:''}</p>
+ ${p.why_it_fits?`<p><b>Why it fits:</b> ${esc(p.why_it_fits)}</p>`:''}${p.follow_up_on?`<p><b>Follow up on:</b> ${esc(p.follow_up_on)}</p>`:''}
+ <p><b>Contact preferences:</b> ${prefs}</p>${(p.guardrail_checks||[]).map(c=>`<div class="flag ${c.startsWith('OK')?'ok':'bad'}">${esc(c)}</div>`).join('')}`;
+ if(p.draft){h+=`<div class="card"><span class="pill">${esc(p.draft.purpose)}</span><label>Subject</label><input id="d_sub" value="${esc(p.draft.subject)}"><label>Body (edit before approving)</label><textarea id="d_body" style="min-height:180px">${esc(p.draft.body)}</textarea>
+ <label>Approved by</label><input id="d_by" placeholder="Your name"><button class="btn pink" onclick="approveDraft()">Approve → mock outbox</button><button class="btn ghost" onclick="$('agent').innerHTML='Discarded.'">Discard</button></div>`}
+ else h+='<div class="flag ok">No message to send right now.</div>';
+ $('agent').innerHTML=h;if($('d_by'))$('d_by').value=ME.get()})}
+async function approveDraft(){if(!$('d_by').value){alert('Enter who approves this message.');return}
+ const d={...plan.draft,subject:$('d_sub').value,body:$('d_body').value};
+ const r=await api('/api/outbox/approve',{draft:d,opp_id:plan.next_action==='offer_task'?plan.opp_id:null,approved_by:$('d_by').value});
+ const ok=r.outbox_status<300;$('agent').innerHTML+=`<div class="flag ${ok?'ok':'bad'}">${ok?'Recorded in outbox (not sent).':'Outbox refused: '+esc(r.outbox.reason||r.outbox.error||'')+' '+esc(r.outbox.detail||'')}${(r.outbox.warnings||[]).map(w=>'<br>'+esc(w)).join('')}${r.assignment_status?'<br>Assignment: '+r.assignment_status+' '+esc(r.assignment.error||r.assignment.detail||'recorded'):''}</div>`;loadOutbox()}
+async function loadOutbox(){const o=await api('/api/outbox');if(!o.items)return;
+ $('outbox').innerHTML=(o.items.length?'<table><tr><th>At</th><th>Purpose</th><th>Subject</th></tr>'+o.items.map(i=>`<tr><td>${esc((i.at||'').slice(0,16))}</td><td>${esc(i.purpose)}</td><td>${esc(i.subject)}</td></tr>`).join('')+'</table>':'Empty.')+((o.suppressed||[]).length?'<p><b>Suppressed by preferences:</b> '+o.suppressed.map(s=>esc(s.purpose+' – '+s.reason)).join(', ')+'</p>':'')}
+
+async function checkInbound(){const r=await api('/api/inbound/check',{text:$('inbound').value});
+ if(r.error){$('inres').innerHTML='<div class="flag bad">'+esc(r.error)+'</div>';return}
+ $('inres').innerHTML=r.route_to_person?`<div class="flag bad">ROUTED TO A PERSON NOW (matched: "${esc(r.matched)}")<br>${esc(r.action)}<br><br>${esc(r.resources)}</div>`:`<div class="flag ok">${esc(r.action)}</div>`}
+/* ---------- digest ---------- */
+async function digest(){$('dg').innerHTML='Building…';await busy($('digest'),async()=>{
+ const d=await api('/api/digest');if(d.error){$('dg').innerHTML='<div class="flag bad">'+esc(d.error)+'</div>';return}
+ const c=d.counts,m=d.metrics;
+ $('dg').innerHTML=`<p class="mute">As of ${esc(d.as_of)} · counts from ${esc(d.counts_source)}</p>
+ <div class="kpis">${Object.entries(c).map(([k,v])=>`<div class="kpi"><b>${v}</b>${esc(k.replace('_',' '))}</div>`).join('')}</div>
+ <p>${esc(d.summary)}</p>
+ <h2>Where a person is needed (Claude triage of signups)</h2><table><tr><th>Who</th><th>Issue</th><th>Owner</th><th>Action</th></tr>${d.routing.map(x=>`<tr><td>${esc(x.who)}</td><td>${esc(x.issue)}</td><td><b>${esc(x.owner)}</b></td><td>${esc(x.action)}</td></tr>`).join('')}</table>
+ <h2 style="margin-top:16px">Stalls, duplicates and holds (found by code)</h2><table><tr><th>Who</th><th>Issue</th><th>Owner</th><th>Action</th></tr>${d.exceptions.map(x=>`<tr><td>${esc(x.who)}</td><td>${esc(x.issue)}</td><td>${esc(x.owner)}</td><td>${esc(x.action)}</td></tr>`).join('')}</table>
+ <h2 style="margin-top:16px">Measures for January</h2><div class="kpis"><div class="kpi"><b>${m.median_days_to_first_task??'–'}</b>median days to first task (${m.people_with_first_task} people)</div>
+ <div class="kpi"><b>${m.leadership_min_per_10_signups_baseline}</b>leadership min / 10 signups today</div><div class="kpi"><b>~${m.leadership_min_per_10_signups_with_tool_estimate}</b>estimated with this desk</div></div><p class="mute">${esc(m.note)}</p>`})}
+loadGifts();loadClock();loadOutbox();
+</script>
+</body>
+</html>

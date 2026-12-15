@@ -1,117 +1,97 @@
-# Submission template
-
-Copy this file to the root of your team's repo as `SUBMISSION.md`, fill in every section, and send your repo link to the organizers by **8:00 pm**. Short answers are fine. Judges read it alongside your demo (see [`JUDGING.md`](JUDGING.md)), and QWELL uses it to decide what to pick up in January.
-
-Everything built at the Impact Lab is open source and donated to QWELL. Keep API keys, real names of members or donors, and real contact details out of this file and your repo.
+# Submission: QWELL Volunteer & Gift Desk
 
 ## 1. Team and track
 
-- Team name:
-- Team members (as you'd like to be credited; first names or GitHub handles are enough):
-- Track: Modern Organization Operations / Revenue and Community Manager Agents / Impact Dashboards / Privacy-First by Design
-- How far you got: the minimum demo on your track page, or which parts of the full brief in your track's `BRIEF.md`:
-- The QWELL user named in the brief (a role, for example the Executive Director):
+- Team name: **[FILL IN]**
+- Team members: **Inks [add teammates / GitHub handles]**
+- Track: **Modern Organization Operations (Track 1)**
+- How far we got: **Minimum demo complete** (gift notice → editable record → approval → CSV + thank-you draft, duplicate blocked). **Full brief, partly:** Alex's journey on the scenario clock (first offer with reasons, availability change from email AX-08, follow-up, per-purpose preferences, outbox approval) and a digest for Clayton whose counts match `GET /org/activation`.
+- QWELL user: **General Operations Lead**, with **Executive Director Clayton Gibson** reading the digest.
 
-**Summary.** One paragraph: what you built, who at QWELL uses it, and what changes for them.
+**Summary.** A small local web app. The ops lead pastes a gift notice and gets a record they can check against the source, plus a thank-you draft. The volunteer agent reads a person's whole history (signup, emails, preferences) and proposes the next step: a fitting first task, a smaller task when their time drops, a follow-up, or nothing. It never sends anything; a person approves every message into the mock outbox. Clayton gets one digest with counts copied from the API, the stalled, duplicate and paused people found by code, and the signups Claude routes to a person (CRO, Spanish reply, accessibility, remote-only). Claude does the reading and writing. Plain code enforces the rules.
 
 ## 2. The demo judges see by 8:00
 
-Describe the run you'll show, step by step, using the pack's fictional data. The QWELL team asks every team to show these four things:
-
-- A routine case that runs without the Executive Director approving every step.
-- A replay of a duplicate, a changed preference or an exception, and how the system remembers its earlier decision.
-- A short update for the Executive Director with progress, the next action and anything that needs a person's judgment.
-- Anonymous research kept apart from identifiable community relationships, where your track touches either one.
-
-Fill in:
-
-- Starting point (scenario clock time, files and endpoints used):
-- Steps in the demo:
-- Planted cases your prototype handles (for example Alex's duplicate gift, the opted-out business, the withheld cell, the crisis message):
-- Scorer output, if your track has a scorer in `tools/`:
-- What is simulated (sending, time, data feeds):
+- Starting point: mock API at `http://127.0.0.1:8787`, clock reset to `start` (Nov 2, 2026, 9:00). Endpoints: `/clock`, `/story/alex`, `/org/signups`, `/org/opportunities`, `/org/assignments`, `/org/activation`, `/org/onboarding/status`, `/contact-preferences`, `/outbox`.
+- Steps:
+  1. **Gift intake:** paste the Juniper Circle notice → Claude extracts date, donor, amount, purpose and reference. Code confirms the amount appears verbatim in the source. A volunteer approves → one CSV row plus a thank-you that keeps "volunteer training". Paste again → flagged as a duplicate of DEMO-017, saving blocked, total still $250, one draft.
+  2. **Alex at `start`:** the agent offers OPP-101 (newsletter proofread, 30 min) and says why it fits (editing skills, 40 min/week, remote). Approve → recorded in the outbox and the assignment recorded.
+  3. **`availability_drop`:** the agent cites AX-08 ("about 15 minutes a week") and replans to a ≤15-minute task.
+  4. **`appeals_paused`:** fundraising_appeals shows paused; a fundraising draft is blocked by code, and program updates are still allowed.
+  5. **Digest at `event_day`:** 14 active / 2 inactive / 65 never activated / 1 paused / 2 withdrawn (copied from the API), exceptions and routing.
+- Planted cases handled: duplicate gift notice (DEMO-017); SU-0009 + SU-0038 merged as one person (same phone, email differs only in case); SU-0023 paused (no asks); Alex's availability drop only in AX-08; Alex's fundraising pause on Dec 8; the never-replied and stalled signups (from `/org/onboarding/status`); Claude triage for SU-0044 (business → CRO), SU-0047 (Spanish), SU-0031 (accessibility), SU-0042 (remote-only).
+- Scorer: Track 1 has none. Digest counts are taken from `GET /org/activation` for the same date, so they match by construction.
+- Simulated: sending (mock outbox only), time (scenario clock), data (the pack's synthetic files).
 
 ## 3. How another volunteer runs it
 
-Write this for a QWELL volunteer who wasn't at the event and has an hour.
+- Needs: Python 3.9+ and an Anthropic API key. **No packages to install** (standard library only).
+- Setup:
+  ```bash
+  git clone <this repo> && cd <repo>
+  echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env      # .env is git-ignored
+  python mock-api/server.py                        # terminal 1
+  python app/app.py                                # terminal 2 → http://127.0.0.1:5050
+  ```
+- Settings: `CLAUDE_MODEL` (default `claude-sonnet-5-5`), `MOCK_API`, `PORT` as environment variables. Prompts and the brand voice are at the top of `app/app.py` (`VOICE`, and the system text in each `api_*` function). Change the wording, not the code checks.
+- Setup time: about 5 minutes.
+- Test run: follow section 2. A pass means one gift row and one draft after two pastes, the agent citing AX-08 after `availability_drop`, a fundraising draft blocked after `appeals_paused`, and digest counts equal to `/org/activation`.
+- **How to pause it:** stop `app/app.py` (Ctrl+C). The agent only acts when a person clicks "Run agent", and nothing reaches the outbox without "Approve", so stopping it leaves nothing queued. Gift records and drafts stay in `app/store/`. Restarting re-reads them, and duplicates are still blocked by reference, so nothing is recorded twice.
 
-- What they need (language version, packages, accounts, an API key):
-- Setup from a fresh clone, as commands they can paste:
-- Where settings live (model, schedule, thresholds, message templates) and which ones they may change:
-- How long setup takes, in minutes:
-- How to run the fictional test cases, and what a passing run looks like:
-- **How to pause it:** the single step that stops every agent action, what happens to drafts or queued items while it's paused, and how to resume without sending anything twice.
+## 4. What it costs after the free credits (estimates, not measured)
 
-## 4. What it costs after the free credits
-
-The event's API credits run out. State what this costs QWELL each month at an example volume. The QWELL team's Planning Doc asks teams to aim for a $0 recurring software pilot and to show what still runs when AI credits run out. Planning estimates are fine if you label them as estimates.
-
-- Example monthly volume (for example 40 signups, 60 gifts, 4 dashboard refreshes):
-- Model or models used, and why:
-- Tokens per run, input and output, measured from your demo:
-- AI cost per month:
-- Hosting and software per month:
-- Volunteer minutes per month to run and review it:
-- What still works if the AI budget is zero:
-
-An example of the arithmetic, using the list prices in [`starter/README.md`](starter/README.md): 120 runs a month at about 6,000 input and 1,000 output tokens each comes to about $0.13 a month on Claude Haiku 5.5, $2.64 on Claude Sonnet 5.5 and $5.28 on Claude Opus 5.5. Use your own measured token counts.
+- Example volume: 40 signups, 60 gifts and 4 digests a month; about 80 agent runs.
+- Model: Claude Sonnet 5.5, for reliable reading of messy emails and good drafts. Gift extraction could move to Haiku 5.5.
+- Tokens (estimated): gift ≈ 900 in / 450 out; agent run ≈ 8,000 in / 1,000 out; digest ≈ 12,000 in / 3,000 out.
+- AI cost per month: ≈ 0.74M input + 0.12M output tokens ≈ **$2.70/month** on Sonnet 5.5 (at the list prices in `starter/README.md`).
+- Hosting and software: **$0**. It runs on a laptop.
+- Volunteer minutes: about 2–3 minutes of review per signup and 1 minute per gift.
+- With a zero AI budget: gift intake falls back to a pattern parser and a template thank-you, and the duplicate check, CSV export, preference blocking and digest counts all still work. Agent planning and signup triage stop.
 
 ## 5. Decisions that stay with a person
 
-List each decision your prototype leaves to a person, who makes it (a role), and what the agent prepares so that person can decide quickly.
-
-At a minimum, a person handles everything on the hand-off list in [`GUARDRAILS.md`](GUARDRAILS.md): someone who may be in danger, a donor who wants to discuss a large gift, a reporter, a question about someone's own data, a complaint about a partner, a message that looks like a scam, and anything the agent isn't sure about. Add the decisions your track raises, such as an individualized ask, a partnership commitment, releasing a research number, or a pass or hold decision on a new data field.
-
-- Decision / who decides / what the agent prepares:
-- Decision / who decides / what the agent prepares:
+- Every outgoing message / ops lead or director / an editable draft with its purpose, the preference status and the reason.
+- Approving a gift record / a finance volunteer / the extracted row beside the source text, with an amount check.
+- A thank-you to a donor / the Executive Director / a draft that keeps the donor's stated purpose.
+- A possible duplicate / the ops lead / the matching existing record (saving is blocked until they decide).
+- Business and sponsorship signups / the CRO / the triage flag with the signup's words.
+- Accessibility requests, wrong-language replies, remote-only fits / the ops lead / a triage flag and the suggested action.
+- Anyone who may be in crisis / a person, immediately / the agent stops and shows 988 and The Trevor Project (1-866-488-7386, text START to 678-678); it never counsels.
+- Anything the agent isn't sure about / the ops lead / the agent returns "wait" with its reasoning.
 
 ## 6. Owner and backup
 
-The real impact comes when winning projects keep working with QWELL after the night.
-
-- Proposed owner at QWELL (a role):
-- Backup (a role):
-- Who on your team can answer questions in January, and how QWELL reaches them (a GitHub handle is enough):
-- What the owner does each week to keep it running:
+- Owner: General Operations Lead. Backup: Executive Director.
+- January contact: **[GitHub handle]**
+- Weekly: Monday, advance to the week (or, in production, read real signups), build the digest, run the agent on new signups and approve the drafts (about 30 minutes).
 
 ## 7. Portable export
 
-QWELL should be able to take its records out and load them somewhere else.
-
-- Format (CSV, JSON or Markdown):
-- What it contains (for example each record's stage, source, contact permissions and next action):
-- The command or button that produces it:
-- How to load it into another tool (a spreadsheet, Mailchimp, Attio, another CRM):
-- Anything that lives only inside a paid or third-party service:
+- Format: CSV (`gifts.csv`) and JSON (`thank_you_drafts.json`); outbox items via `GET /outbox`.
+- Contents: date, donor, amount, stated purpose, reference, source text, approver, approval time.
+- Command: the **Export CSV** button, or `GET http://127.0.0.1:5050/export/gifts.csv`.
+- Load into: any spreadsheet, or a CRM import (Attio, HubSpot, Mailchimp via CSV).
+- Third-party lock-in: none. Everything stays in plain files in `app/store/`.
 
 ## 8. The January measure
 
-Name what QWELL should measure in a January pilot to see whether this helps. The QWELL team's drafts suggest these; use them or replace them:
-
-- Modern Organization Operations: share of signups completing a first task within seven days, repeat contributions, unassigned signups, and how often the lead had to step in.
-- Revenue and Community Manager Agents: relevant replies, qualified conversations, suppressed duplicates, and volunteer minutes per relationship advanced.
-- Impact Dashboards: the lag from a source update to a usable view.
-- Privacy-First by Design: whether a second volunteer can rerun the passing and failing cases and explain exactly what moves to a new device, and the review time for one proposed collection change.
-
-Baseline staff time is unverified, so measure it in the pilot.
-
-- Measure:
-- How it's collected without extra volunteer work:
-- Baseline (a planning estimate, labelled as one):
-- What would count as success after four weeks:
+- Measure: share of new signups who get a first reply within 2 days and complete a first task within 7 days, plus leadership minutes per 10 signups.
+- Collection: timestamps already recorded by the app (agent run, approval, outbox time) compared with signup time; no extra logging work.
+- Baseline (planning estimate, unverified): median 11 days to a first task; 150 leadership minutes per 10 signups; 14 signups with no reply.
+- Success after four weeks: every signup replied to within 2 days, at least half complete a first task within 7 days, and under 40 leadership minutes per 10 signups.
 
 ## 9. Data and privacy
 
-- Pack files and mock API endpoints your prototype uses:
-- Exactly which fields are sent to Claude, and which stay on the machine:
-- How contact preferences and opt-outs are honored for each purpose (fundraising appeals and program updates are separate):
-- How research or survey data is kept apart from relationship records:
-- Confirm that no answer-key file went into a prompt, and that you used the scorer instead:
-- What would need review before this touched real data:
+- Uses: the mock API endpoints listed in section 2; no pack files are read directly.
+- Sent to Claude: the pasted gift notice; Alex's events, signup, open remote opportunities and preference statuses; signup free text and notes for triage; the digest's counts. Stays local: gift records, drafts and the CSV.
+- Preferences: checked per purpose with `GET /contact-preferences` before a draft is shown. Code removes any draft whose purpose is paused or opted out, and the mock outbox refuses it again (409). Fundraising appeals and program updates are separate.
+- Research: the agent is told never to mention the GREATER survey, and code blocks any draft containing "survey". No survey data is read or stored.
+- No answer-key file went into a prompt (Track 1 has no scorer).
+- Before real data: the crisis keyword check should be reviewed by QWELL, along with consent for sending signup text to the API, an access-controlled store for gift records, and a real sender with unsubscribe handling.
 
 ## 10. Repo
 
-- Repo URL:
-- MIT License in the repo's root (required for judging; copy [`LICENSE`](LICENSE) from this pack): yes / no
-- Commit or tag to judge:
-- Screenshots or a short video (optional):
+- Repo URL: **[FILL IN]**
+- MIT License in root: **yes** (`LICENSE` from the pack)
+- Commit to judge: **[latest commit on main]**
+- Video: **[link to the 2-minute recording]**
