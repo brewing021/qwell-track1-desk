@@ -3,7 +3,7 @@
 ## 1. Team and track
 
 - Team name: **[FILL IN]**
-- Team members: **Inks [add teammates / GitHub handles]**
+- Team members: **Inks (@brewing021) [add teammates]**
 - Track: **Modern Organization Operations (Track 1)**
 - How far we got: **Minimum demo complete** (gift notice → editable record → approval → CSV + thank-you draft, duplicate blocked). **Full brief, partly:** Alex's journey on the scenario clock (first offer with reasons, availability change from email AX-08, follow-up, per-purpose preferences, outbox approval) and a digest for Clayton whose counts match `GET /org/activation`.
 - QWELL user: **General Operations Lead**, with **Executive Director Clayton Gibson** reading the digest.
@@ -62,7 +62,7 @@
 ## 6. Owner and backup
 
 - Owner: General Operations Lead. Backup: Executive Director.
-- January contact: **[GitHub handle]**
+- January contact: **@brewing021 on GitHub**
 - Weekly: Monday, advance to the week (or, in production, read real signups), build the digest, run the agent on new signups and approve the drafts (about 30 minutes).
 
 ## 7. Portable export
@@ -91,7 +91,7 @@
 
 ## 10. Repo
 
-- Repo URL: **[FILL IN]**
+- Repo URL: **https://github.com/brewing021/qwell-track1-desk**
 - MIT License in root: **yes** (`LICENSE` from the pack)
 - Commit to judge: **[latest commit on main]**
 - Video: **[link to the 2-minute recording]**
